@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Confirmación de correo — Pancitos de Vida</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 64px 20px;
+    line-height: 1.6;
+    text-align: center;
+    color: #1b2b22;
+    background: #f4efe6;
+  }
+  h1 { color: #2e7d4f; font-size: 1.6em; }
+</style>
+</head>
+<body>
+
+<h1 id="titulo">Pancitos de Vida</h1>
+<p id="mensaje">Vuelve a la app e inicia sesión con tu correo y tu contraseña.</p>
+
+<script>
+(function () {
+  // Supabase vuelve aquí con los datos en la dirección: la sesión si el enlace sirvió, o un error.
+  var datos = window.location.hash.slice(1) + "&" + window.location.search.slice(1);
+  var parametros = new URLSearchParams(datos);
+  var conError = parametros.has("error") || parametros.has("error_code");
+  var confirmado = parametros.has("access_token");
+
+  // La dirección trae la sesión: se quita para que no quede en el historial ni se pueda copiar.
+  if (window.location.hash || window.location.search) {
+    window.history.replaceState(null, "", window.location.pathname);
+  }
+
+  // Solo textos fijos: nada de lo que viene en la dirección se muestra en la página.
+  var titulo = document.getElementById("titulo");
+  var mensaje = document.getElementById("mensaje");
+  if (conError) {
+    titulo.textContent = "El enlace ya no sirve";
+    mensaje.textContent = "Caducó o ya se usó. Intenta iniciar sesión en la app; si no puedes, " +
+      "regístrate otra vez con el mismo correo para recibir un enlace nuevo.";
+  } else if (confirmado) {
+    titulo.textContent = "¡Correo confirmado!";
+    mensaje.textContent = "Ya puedes volver a la app e iniciar sesión con tu correo y tu contraseña.";
+  }
+})();
+</script>
+
+</body>
+</html>
