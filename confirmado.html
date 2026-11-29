@@ -28,13 +28,14 @@
 
 <script>
 (function () {
-  // Supabase vuelve aquí con los datos en la dirección: la sesión si el enlace sirvió, o un error.
+  // Supabase vuelve aquí con los datos en la dirección: si el enlace sirvió, un código (o la
+  // sesión, en registros hechos con versiones anteriores de la app); si no, un error.
   var datos = window.location.hash.slice(1) + "&" + window.location.search.slice(1);
   var parametros = new URLSearchParams(datos);
   var conError = parametros.has("error") || parametros.has("error_code");
-  var confirmado = parametros.has("access_token");
+  var confirmado = parametros.has("code") || parametros.has("access_token");
 
-  // La dirección trae la sesión: se quita para que no quede en el historial ni se pueda copiar.
+  // La dirección trae el código o la sesión: se quita para que no quede en el historial ni se pueda copiar.
   if (window.location.hash || window.location.search) {
     window.history.replaceState(null, "", window.location.pathname);
   }
