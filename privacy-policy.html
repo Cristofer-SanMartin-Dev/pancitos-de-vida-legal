@@ -55,11 +55,10 @@
     grabaciones de voz se procesan y <strong>no se almacenan</strong>. De tus
     conversaciones guardamos: (a) un resumen breve de temas relevantes, para que el Amigo
     Fiel te recuerde sin que repitas todo; (b) eventos futuros que menciones (por ejemplo,
-    "tengo un examen el viernes"), para preguntarte cómo te fue; y (c) un registro de
-    cuántos mensajes enviaste cada día, sin su contenido, para aplicar el límite del plan
-    gratuito. El texto completo de la conversación se mantiene en tu dispositivo mientras
-    usas el chat.</li>
-  <li><strong>Voz del Amigo Fiel:</strong> si tienes Premium y escuchas un mensaje con la voz
+    "tengo un examen el viernes"), para preguntarte cómo te fue; y (c) cuántos
+    mensajes envías cada día, sin guardar lo que dicen, para aplicar los límites de tu plan.
+    Las conversaciones quedan guardadas en tu teléfono hasta que las borres.</li>
+  <li><strong>Voz del Amigo Fiel:</strong> si tienes Premium o estás en tu prueba y escuchas un mensaje con la voz
     humanizada, su texto se envía a Google Cloud Text-to-Speech para generar el audio (sin
     Premium, la app lee con la voz de tu celular y no envía el texto a ningún servicio). Las explicaciones de
     versículos y las lecciones (textos iguales para todos los usuarios, que no contienen datos
@@ -68,6 +67,20 @@
     cuántos escaneos y giros de la Ruleta usas cada día, y el costo aproximado de los servicios
     de inteligencia artificial y voz que usas cada mes, sin su contenido, para aplicar los
     límites de uso.</li>
+  <li><strong>Respuestas que compartes:</strong> cuando compartes como imagen una respuesta del
+    Amigo Fiel:
+    <ul>
+      <li>Guardamos ese texto en nuestro servidor y lo mostramos en una página web.</li>
+      <li>Cualquiera con el enlace puede leerlo, incluso cosas que le contaste al Amigo Fiel.</li>
+      <li>No guardamos quién lo compartió.</li>
+      <li>El enlace deja de funcionar a los 30 días y después borramos el texto.</li>
+      <li>Eliminar tu cuenta no lo borra antes. Si quieres que lo quitemos, escríbenos con el
+        enlace.</li>
+    </ul>
+  </li>
+  <li><strong>Fondos con IA:</strong> para crear un fondo, enviamos el versículo y su cita a Google
+    (Gemini). No guardamos la imagen en nuestro servidor. Sí contamos cuántos fondos creas, para
+    aplicar el límite de tu plan.</li>
   <li><strong>Historial de actividad:</strong> versículos escaneados, resultados de la
     Ruleta de Promesas, lecciones leídas, tu racha de días y tus estadísticas.</li>
   <li><strong>Uso de la app y datos del dispositivo:</strong> para saber qué funciones sirven
@@ -93,17 +106,27 @@
     tu día), la voz masculina o femenina que elegiste en Mi Perfil y si tienes las
     notificaciones activadas (para que el Amigo Fiel pueda invitarte a activarlas). No
     recolectamos tu ubicación ni identificadores publicitarios.</li>
-  <li><strong>En tu dispositivo:</strong> guardamos una copia de los versículos y
-    explicaciones que ya viste, para que la Ruleta y tu historial funcionen sin conexión,
-    y tus preferencias de notificación.</li>
+  <li><strong>En tu teléfono:</strong> guardamos
+    <ul>
+      <li>los versículos que ya viste,</li>
+      <li>tus conversaciones,</li>
+      <li>tu agenda,</li>
+      <li>tu avance en las lecciones,</li>
+      <li>tus ajustes y los avisos que ya viste.</li>
+    </ul>
+    La agenda no se envía a nuestro servidor. Según tus ajustes, Android puede incluir estos datos
+    en tu copia de seguridad de Google. Eliminar tu cuenta no los borra: se borran al desinstalar la
+    app o al borrar sus datos.</li>
 </ul>
 
 <h2>Permisos que solicita la app</h2>
 <ul>
   <li><strong>Cámara:</strong> solo para escanear tus pancitos de vida.</li>
   <li><strong>Micrófono:</strong> solo cuando grabas un mensaje de voz para el Amigo Fiel.</li>
-  <li><strong>Notificaciones:</strong> para los mensajes diarios del Amigo Fiel (mañana,
-    mediodía y noche) y el saludo de cumpleaños. Puedes apagarlas en Mi Perfil.</li>
+  <li><strong>Notificaciones:</strong> mensajes diarios, saludo de cumpleaños, tu agenda y avisos
+    de la app. Puedes apagarlas cuando quieras.</li>
+  <li><strong>Alarmas y recordatorios:</strong> para que los mensajes y tu agenda lleguen a la
+    hora.</li>
 </ul>
 
 <h2>Contenido generado por inteligencia artificial</h2>
@@ -118,13 +141,15 @@
   <li><strong>Supabase</strong> (autenticación, base de datos y almacenamiento de fotos) —
     <a href="https://supabase.com/privacy" target="_blank" rel="noopener">política de
     privacidad de Supabase</a>.</li>
-  <li><strong>Google</strong>: API de Gemini (identificar versículos y responder en el
-    chat), Cloud Text-to-Speech (voz), Google Sign-In (inicio de sesión), Google Cloud Run
+  <li><strong>Google</strong>: API de Gemini (identificar versículos, responder en el
+    chat y crear los fondos con IA), Cloud Text-to-Speech (voz), Google Sign-In (inicio de sesión), Google Cloud Run
     (donde corre nuestro servidor, en São Paulo, Brasil) y Google Play Billing (pagos) —
     <a href="https://policies.google.com/privacy" target="_blank"
     rel="noopener">política de privacidad de Google</a>. Usamos la API de Gemini en su
     modalidad de pago, cuyas condiciones indican que Google no usa el contenido enviado
     para entrenar sus modelos.</li>
+  <li><strong>YouTube:</strong> si tocas el enlace de una alabanza, se busca su título y artista.
+    YouTube aplica su propia política de privacidad.</li>
 </ul>
 <p>Estos proveedores pueden procesar datos en servidores fuera de Chile. También podemos
   divulgar información si una ley o una autoridad competente lo exige.</p>
@@ -144,8 +169,9 @@
     <em>Eliminar cuenta</em>. Es inmediato y permanente. Si ya no puedes entrar a la app,
     escríbenos desde el correo de tu cuenta a la dirección de contacto con el asunto
     "Eliminar mi cuenta" y la borraremos.</li>
-  <li><strong>Borrar lo que el Amigo Fiel recuerda de ti:</strong> en <em>Ajustes</em> puedes
-    borrar el historial de personalización.</li>
+  <li><strong>Borrar lo que el Amigo Fiel recuerda de ti:</strong> puedes hacerlo en
+    <em>Mi Perfil</em>. Las conversaciones guardadas en tu teléfono se borran desde el historial del
+    chat.</li>
   <li><strong>Ver y corregir tus datos:</strong> puedes editar tu nombre y tu foto en
     <em>Mi Perfil</em>. Para otros datos o para pedir una copia de tu información,
     escríbenos.</li>
