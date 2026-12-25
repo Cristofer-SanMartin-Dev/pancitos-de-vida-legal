@@ -119,6 +119,18 @@
     app o al borrar sus datos.</li>
 </ul>
 
+<h2>Informe de fallas y cambio de teléfono</h2>
+<ul>
+  <li><strong>Informe de fallas:</strong> si la app se cierra por un error, se envía a Firebase
+    Crashlytics (Google) un informe con el modelo del teléfono, la versión de Android y de la app,
+    el lugar del código donde falló y un identificador de la instalación. No incluye tus mensajes,
+    tus fotos ni tu correo. Se conserva hasta 90 días.</li>
+  <li><strong>Cambio de teléfono:</strong> para que no tengas que iniciar sesión otra vez, Android
+    guarda una llave de restauración que puede copiarse a tu teléfono nuevo junto con tu copia de
+    seguridad. En nuestro servidor solo queda su parte pública. Se borra al cerrar sesión, al
+    cambiar la contraseña o al eliminar tu cuenta.</li>
+</ul>
+
 <h2>Permisos que solicita la app</h2>
 <ul>
   <li><strong>Cámara:</strong> solo para escanear tus pancitos de vida.</li>
@@ -142,7 +154,7 @@
     <a href="https://supabase.com/privacy" target="_blank" rel="noopener">política de
     privacidad de Supabase</a>.</li>
   <li><strong>Google</strong>: API de Gemini (identificar versículos, responder en el
-    chat y crear los fondos con IA), Cloud Text-to-Speech (voz), Google Sign-In (inicio de sesión), Google Cloud Run
+    chat y crear los fondos con IA), Cloud Text-to-Speech (voz), Google Sign-In (inicio de sesión), Firebase Crashlytics (informe de fallas), Google Cloud Run
     (donde corre nuestro servidor, en São Paulo, Brasil) y Google Play Billing (pagos) —
     <a href="https://policies.google.com/privacy" target="_blank"
     rel="noopener">política de privacidad de Google</a>. Usamos la API de Gemini en su
